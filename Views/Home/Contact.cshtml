@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "صفحة التواصل";
+}
+<main class="main">
+
+    <div class="page-title" data-aos="fade">
+        <div class="heading">
+            <div class="container">
+                <div class="row d-flex justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h1>تواصل معنا</h1>
+                        <p class="mb-0">الكراهية والانقسام لا يجلبان سوى الألم. لا يمكن تجاهل المسؤوليات. هناك من يتهرب من واجباته، لكن لا مفر من الحقيقة. نحن نؤمن بأهمية التفاهم والصدق في التعامل.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="breadcrumbs">
+            <div class="container">
+                <ol>
+                    <li><a asp-action="Index" asp-controller="Home">الرئيسية</a></li>
+                    <li class="current">تواصل معنا</li>
+                </ol>
+            </div>
+        </nav>
+    </div>
+    <!-- نهاية العنوان -->
+    <!-- قسم التواصل -->
+    <section id="contact" class="contact section">
+
+        <div class="mb-5" data-aos="fade-up" data-aos-delay="200">
+            <iframe style="border:0; width: 100%; height: 300px;" src="https://www.google.com/maps/embed?pb=..." frameborder="0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div><!-- نهاية خريطة جوجل -->
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row gy-4">
+
+                <div class="col-lg-4">
+                    <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+                        <i class="bi bi-geo-alt flex-shrink-0"></i>
+                        <div>
+                            <h3>العنوان</h3>
+                            <p>الشارع آدم 108، نيويورك، NY 535022</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+                        <i class="bi bi-telephone flex-shrink-0"></i>
+                        <div>
+                            <h3>اتصل بنا</h3>
+                            <p>+1 5589 55488 55</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="500">
+                        <i class="bi bi-envelope flex-shrink-0"></i>
+                        <div>
+                            <h3>راسلنا عبر البريد</h3>
+                            <p>info@example.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+                        <div class="row gy-4">
+
+                            <div class="col-md-6">
+                                <input type="text" name="name" class="form-control" placeholder="اسمك" required="">
+                            </div>
+
+                            <div class="col-md-6 ">
+                                <input type="email" class="form-control" name="email" placeholder="بريدك الإلكتروني" required="">
+                            </div>
+
+                            <div class="col-md-12">
+                                <input type="text" class="form-control" name="subject" placeholder="الموضوع" required="">
+                            </div>
+
+                            <div class="col-md-12">
+                                <textarea class="form-control" name="message" rows="6" placeholder="اكتب رسالتك هنا" required=""></textarea>
+                            </div>
+
+                            <div class="col-md-12 text-center">
+                                <div class="loading">جاري الإرسال...</div>
+                                <div class="error-message"></div>
+                                <div class="sent-message">تم إرسال رسالتك بنجاح. شكرًا لتواصلك معنا!</div>
+
+                                <button type="submit">إرسال الرسالة</button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div><!-- نهاية نموذج التواصل -->
+
+            </div>
+
+        </div>
+
+    </section><!-- نهاية قسم التواصل -->
+
+</main>

@@ -1,0 +1,39 @@
+﻿@{
+    Layout = "/Views/Shared/_LoginLayout.cshtml";
+    ViewData["Title"] = "نسيت كلمة المرور";
+}
+@model VerifyEmailVM
+
+<div class="container min-vh-100 d-flex align-items-center justify-content-center">
+    <div class="row w-100 justify-content-center gx-4 gy-5">
+        <div class="col-12 col-md-8 col-lg-7 col-xl-6 d-flex justify-content-center">
+            <img src="https://img.freepik.com/free-vector/two-factor-authentication-concept-illustration_114360-5488.jpg?t=st=1742986763~exp=1742990363~hmac=a7930ec68b2bdb8479d4a7e695c6144d3c41dae65f56c11f5da6ab9f2032e99c&w=740"
+                 alt="صورة توضيحية" class="img-fluid rounded shadow" style="max-height: 400px; object-fit: contain;">
+        </div>
+
+        <div class="col-12 col-md-7 col-lg-5 col-xl-5 offset-xl-1">
+            <form method="post" asp-action="VerifyEmail" asp-controller="Account" novalidate>
+                <h2 class="mb-4 text-center fw-bold">هل نسيت كلمة المرور؟</h2>
+
+                <!-- البريد الإلكتروني -->
+                <div class="form-floating mb-4">
+                    <input asp-for="Email" class="form-control" id="email" placeholder="أدخل بريدك الإلكتروني" autofocus>
+                    <label asp-for="Email">البريد الإلكتروني</label>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <!-- زر الإرسال -->
+                <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">إعادة تعيين كلمة المرور</button>
+
+                <!-- رابط العودة -->
+                <div class="text-center">
+                    <a href="/Account/Login" class="text-decoration-none">العودة إلى تسجيل الدخول</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

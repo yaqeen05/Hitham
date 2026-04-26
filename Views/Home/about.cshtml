@@ -1,0 +1,225 @@
+﻿@{
+    ViewData["Title"] = "صفحة من نحن";
+}
+<main class="main">
+
+    <!-- عنوان الصفحة -->
+    <div class="page-title" data-aos="fade">
+        <div class="heading">
+            <div class="container">
+                <div class="row d-flex justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h1>من نحن</h1>
+                        <p class="mb-0">الكراهية والانقسام لا يُنتجان إلا الضرر. بعض الأشخاص يتهربون من مسؤولياتهم، لكن لا مفر من الحقيقة. نحن نؤمن بقيم العمل والتعاون والاحترام المتبادل من أجل النجاح المشترك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="breadcrumbs">
+            <div class="container">
+                <ol>
+                    <li><a asp-action="Index" asp-controller="Home">الرئيسية</a></li>
+                    <li class="current">من نحن</li>
+                </ol>
+            </div>
+        </nav>
+    </div><!-- نهاية عنوان الصفحة -->
+    <!-- قسم من نحن -->
+    <section id="about-us" class="section about-us">
+        <div class="container">
+            <div class="row gy-4">
+
+                <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="100">
+                    <img src="assets/img/about-2.jpg" class="img-fluid" alt="">
+                </div>
+
+                <div class="col-lg-6 order-2 order-lg-1 content" data-aos="fade-up" data-aos-delay="200">
+                    <h3>نقدم خدمات بجودة عالية وباحترافية</h3>
+                    <p class="fst-italic">
+                        نحن ملتزمون بتقديم أفضل ما لدينا من خبرات ومعرفة لتحقيق أهداف عملائنا، مع الحرص على الجودة والابتكار.
+                    </p>
+                    <ul>
+                        <li><i class="bi bi-check-circle"></i> <span>نلتزم بتقديم خدمات مريحة وسلسة لتلبية احتياجاتكم.</span></li>
+                        <li><i class="bi bi-check-circle"></i> <span>نحرص على تجربة مستخدم ممتازة ورضا كامل.</span></li>
+                        <li><i class="bi bi-check-circle"></i> <span>نعمل على التطوير المستمر وتحسين الأداء لتحقيق أفضل النتائج.</span></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section><!-- نهاية قسم من نحن -->
+    <!-- قسم الإحصائيات -->
+    <section id="counts" class="section counts light-background">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4">
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-item text-center w-100 h-100">
+                        <span data-purecounter-start="0" data-purecounter-end="1232" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>الطلاب</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-item text-center w-100 h-100">
+                        <span data-purecounter-start="0" data-purecounter-end="64" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>الدورات</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-item text-center w-100 h-100">
+                        <span data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>الفعاليات</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-item text-center w-100 h-100">
+                        <span data-purecounter-start="0" data-purecounter-end="24" data-purecounter-duration="1" class="purecounter"></span>
+                        <p>المدربين</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section><!-- نهاية قسم الإحصائيات -->
+    <!-- قسم الشهادات -->
+    <section id="testimonials" class="testimonials section">
+        <div class="container section-title" data-aos="fade-up">
+            <h2>آراء العملاء</h2>
+            <p>ماذا يقولون عنا</p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="swiper init-swiper">
+                <!-- إعدادات سويبر -->
+                <script type="application/json" class="swiper-config">
+                    {
+                      "loop": true,
+                      "speed": 600,
+                      "autoplay": {
+                        "delay": 5000
+                      },
+                      "slidesPerView": "auto",
+                      "pagination": {
+                        "el": ".swiper-pagination",
+                        "type": "bullets",
+                        "clickable": true
+                      },
+                      "breakpoints": {
+                        "320": {
+                          "slidesPerView": 1,
+                          "spaceBetween": 40
+                        },
+                        "1200": {
+                          "slidesPerView": 2,
+                          "spaceBetween": 20
+                        }
+                      }
+                    }
+                </script>
+
+                <div class="swiper-wrapper">
+                    <!-- رأي 1 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="">
+                                <h3>سول جودمان</h3>
+                                <h4>الرئيس التنفيذي والمؤسس</h4>
+                                <div class="stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>خدمة متميزة وتنفيذ دقيق. فريق العمل محترف ويتابع معنا خطوة بخطوة.</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- رأي 2 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="">
+                                <h3>سارة ويلسون</h3>
+                                <h4>مصممة</h4>
+                                <div class="stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>أحببت أسلوب التعامل والمرونة الكبيرة في تلبية الطلبات. أنصح بهم بشدة!</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- رأي 3 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="">
+                                <h3>جينا كارليس</h3>
+                                <h4>صاحبة متجر</h4>
+                                <div class="stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>التجربة كانت رائعة من البداية للنهاية، شكراً لكم!</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- رأي 4 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img" alt="">
+                                <h3>مات براندون</h3>
+                                <h4>مستقل</h4>
+                                <div class="stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>العمل معهم كان احترافي ومريح جدًا. فريق متميز.</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- رأي 5 -->
+                    <div class="swiper-slide">
+                        <div class="testimonial-wrap">
+                            <div class="testimonial-item">
+                                <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img" alt="">
+                                <h3>جون لارسون</h3>
+                                <h4>رائد أعمال</h4>
+                                <div class="stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <p>
+                                    <i class="bi bi-quote quote-icon-left"></i>
+                                    <span>شركة موثوقة وملتزمة. سعدت بالتعامل معهم وسأكرر التجربة.</span>
+                                    <i class="bi bi-quote quote-icon-right"></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section><!-- نهاية قسم الشهادات -->
+
+</main>

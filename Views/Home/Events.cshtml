@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "صفحة الفعاليات";
+}
+<main class="main">
+
+    <!-- عنوان الصفحة -->
+    <div class="page-title" data-aos="fade">
+        <div class="heading">
+            <div class="container">
+                <div class="row d-flex justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h1>الفعاليات</h1>
+                        <p class="mb-0">نحن نهتم بتنظيم فعاليات مميزة تواكب اهتماماتكم. تابعوا فعالياتنا القادمة وشاركوا معنا.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <nav class="breadcrumbs">
+            <div class="container">
+                <ol>
+                    <li><a asp-action="Index" asp-controller="Home">الرئيسية</a></li>
+                    <li class="current">الفعاليات</li>
+                </ol>
+            </div>
+        </nav>
+    </div><!-- نهاية عنوان الصفحة -->
+    <!-- قسم الفعاليات -->
+    <section id="events" class="events section">
+        <div class="container" data-aos="fade-up">
+            <div class="row">
+                <div class="col-md-6 d-flex align-items-stretch">
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="assets/img/events-item-1.jpg" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title"><a href="">مقدمة في تصميم المواقع</a></h5>
+                            <p class="fst-italic text-center">الأحد، 26 سبتمبر الساعة 7:00 مساءً</p>
+                            <p class="card-text">تعرف على أساسيات تصميم المواقع وكيفية بناء واجهات احترافية تلبي احتياجات المستخدمين وتحقق أهدافك.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 d-flex align-items-stretch">
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="assets/img/events-item-2.jpg" alt="...">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title"><a href="">استراتيجيات التسويق</a></h5>
+                            <p class="fst-italic text-center">الأحد، 15 نوفمبر الساعة 7:00 مساءً</p>
+                            <p class="card-text">اكتشف كيف تضع استراتيجيات تسويقية ناجحة تزيد من انتشار منتجاتك وخدماتك وتجذب المزيد من العملاء.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><!-- /قسم الفعاليات -->
+
+</main>

@@ -1,0 +1,96 @@
+﻿@{
+    Layout = "/Views/Shared/_LoginLayout.cshtml";
+    ViewData["Title"] = "تسجيل الدخول";
+}
+
+@model LoginViewModel
+
+
+<!-- الصفحة -->
+<div class="d-flex align-items-center justify-content-center ">
+    <div class="row shadow-lg rounded-4 overflow-hidden w-100  bg-white m-3 m-md-0" style="max-width: 1100px;">
+
+        <!-- الصورة -->
+        <div class="col-lg-6  d-lg-flex flex-column justify-content-center align-items-center p-4">
+            <a href="/">
+            <img src="~/images/logo.png" alt="تسجيل دخول"
+                 class="img-fluid mb-3 w-75" style="place-self:center;display:block;" />
+            </a>
+            <p class="d-none d-md-block text-center fw-semibold" style="color: #DAA520; font-size: 1.8rem; margin-top: 10px;">
+                Education Platform
+            </p>
+        </div>
+
+
+
+
+        <!-- نموذج تسجيل الدخول -->
+        <div class="col-lg-6 p-3 p-md-5">
+            <form method="post" asp-action="Login" asp-controller="Account" asp-area="">
+
+                <!-- العنوان -->
+                <h2 class="mb-4 text-center text-primary fw-bold">تسجيل الدخول</h2>
+
+                <!-- ✅ رسالة تنبيه عند وجود خطأ -->
+                @if (!string.IsNullOrEmpty(Model?.ErrorFiled))
+                {
+                    <div class="alert alert-danger text-center" role="alert">
+                        @Model.ErrorFiled
+                    </div>
+                }
+
+                <!-- البريد الإلكتروني -->
+                <div class="form-floating mb-3">
+                    <input asp-for="Email" class="form-control" id="email" placeholder="البريد الإلكتروني" autofocus>
+                    <label asp-for="Email">البريد الإلكتروني</label>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <!-- كلمة المرور -->
+                <div class="form-floating mb-3 position-relative">
+                    <input asp-for="Password" class="form-control" id="Password" placeholder="كلمة المرور" type="password" />
+                    <label asp-for="Password">كلمة المرور</label>
+                    <button type="button" class="btn position-absolute top-50  start-0 translate-middle-y ms-3 p-0 border-0 bg-transparent toggle-password" tabindex="-1">
+                        <i class="bi bi-eye-slash password-icon text-secondary fs-5"></i>
+                    </button>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <!-- تذكرني والرابط -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" asp-for="RemeberMe" id="rememberMe" />
+                        <label class="form-check-label" asp-for="RemeberMe">تذكرني</label>
+                    </div>
+                    <a href="/Account/VerifyEmail" class="small">هل نسيت كلمة المرور؟</a>
+                </div>
+
+                <!-- زر تسجيل الدخول -->
+                <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">تسجيل الدخول</button>
+
+                <!-- إنشاء حساب -->
+                <p class="text-center mb-0">ليس لديك حساب؟ <a asp-action="Register" asp-controller="Account">أنشئ حسابًا</a></p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- الجافاسكربت -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleBtn = document.querySelector(".toggle-password");
+            const passwordInput = document.getElementById("Password");
+            const icon = toggleBtn.querySelector("i");
+
+            toggleBtn.addEventListener("click", function () {
+                const isPassword = passwordInput.type === "password";
+                passwordInput.type = isPassword ? "text" : "password";
+                icon.classList.toggle("bi-eye");
+                icon.classList.toggle("bi-eye-slash");
+            });
+        });
+    </script>
+}

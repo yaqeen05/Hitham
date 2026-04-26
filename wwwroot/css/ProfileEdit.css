@@ -1,0 +1,141 @@
+.CustimBtn {
+    padding: 8px 20px;
+    font-size: 14px;
+    margin-top: 0.5em;
+    color: var(--bs-primary);
+    border: 1.5px solid var(--bs-primary);
+    cursor: pointer;
+    position: relative;
+    border-radius: 4px;
+    background-color: transparent;
+    text-decoration: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.CustimBtn::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--bs-primary);
+        transform: translateX(-100%);
+        transition: all .2s;
+        z-index: -1;
+ }
+
+.CustimBtn:hover {
+     color: #fff;
+ }
+
+.CustimBtn:hover::before {
+     transform: translateX(0);
+}
+
+
+.btn-cs-secondary {
+    padding: 8px 20px;
+    font-size: 14px;
+    margin-top: 0.5em;
+    color: var(--bs-secondary);
+    border: 1.5px solid var(--bs-secondary);
+    cursor: pointer;
+    position: relative;
+    border-radius: 4px;
+    background-color: transparent;
+    text-decoration: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+    .btn-cs-secondary::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--bs-secondary);
+        transform: translateX(-100%);
+        transition: all .2s;
+        z-index: -1;
+    }
+
+    .btn-cs-secondary:hover {
+        color: #fff;
+        border: 1.5px solid var(--bs-primary);
+    }
+
+        .btn-cs-secondary:hover::before {
+            transform: translateX(0);
+        }
+
+
+
+
+.Cansel {
+    padding: 8px 20px;
+    font-size: 14px;
+    margin-top: 0.5em;
+    color: var(--bs-primary);
+    border: 1.5px solid var(--bs-primary);
+    cursor: pointer;
+    position: relative;
+    border-radius: 4px;
+    background-color: transparent;
+    text-decoration: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+    .Cansel::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--bs-primary);
+        transform: translateX(-100%);
+        transition: all .2s;
+        z-index: -1;
+    }
+
+    .Cansel:hover {
+        color: #fff;
+    }
+
+        .Cansel:hover::before {
+            transform: translateX(0);
+        }
+
+.custom-floating-label {
+    position: relative;
+}
+
+    .custom-floating-label select {
+        padding-top: 2rem;
+        padding-bottom: 0.5rem;
+        appearance: none;
+        background-image: none;
+    }
+
+    .custom-floating-label label {
+        position: absolute;
+        top: 1.3rem;
+        left: 0.75rem;
+        font-size: 1rem;
+        color: #6b7280;
+        transition: all 0.3s ease;
+        pointer-events: none;
+    }
+
+    .custom-floating-label select:focus + label,
+    .custom-floating-label select:not(:placeholder-shown) + label {
+        top: .3rem;
+        left: 0.75rem;
+        font-size: 0.875rem;
+        color: #3b82f6;
+    }

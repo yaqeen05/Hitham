@@ -1,0 +1,30 @@
+﻿
+<div class="modal fade" id="notificationModal1" tabindex="-1" aria-labelledby="notificationModalLabel1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 70%; margin: auto;">
+        <div class="modal-content bg-light">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title text-white" id="notificationModalLabel1">Course Notification</h5>
+                <button type="button" class="btn-close text-white border-0 closre" id="modalCloseBtn2" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="w-100 h-100 d-flex " style="justify-content:center; align-items:center; margin-bottom:20px;">
+
+                    <div class="img-fluid rounded-circle bg-primary" id="emtyImage" style="width:100px; height:100px; object-fit:cover; font-size:32px; display:none;"></div>
+                    <img id="modalImage" src=""  class="img-fluid rounded-circle mx-auto d-block" style="max-width: 100px; height: 100px;">
+                </div>
+                <p id="modalDescription" style="color:#494848 !important;"></p>
+                <a href="#" id="markUnreadLink2" style="font-size: 14px; text-decoration: underline; color: #007bff;">Mark as unread</a>
+
+            </div>
+            <div class="modal-footer">
+                <a style="overflow:hidden; display:inline-block;" data-bs-dismiss="modal" aria-label="Close" class="Cansel" onclick="submitStatus(2)">Rejected</a>
+                <a style="overflow:hidden; display:inline-block;" data-bs-dismiss="modal" aria-label="Close" class="CustimBtn" onclick="submitStatus(1)">Accept</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="hiddenJRID" />
+<input type="hidden" id="hiddenStatusId" />
+<input type="hidden" id="hiddenStudentID" />
+<input type="hidden" id="hiddenCourseId" />

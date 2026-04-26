@@ -1,0 +1,338 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<UserModel> userManager
+@{
+    ViewData["Title"] = "الصفحة الرئيسية";
+
+    var user = await userManager.GetUserAsync(User);
+}
+<!-- قسم البداية -->
+<section id="hero" class="hero section dark-background">
+
+    <img src="~/assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
+
+    <div class="container">
+        <h2 data-aos="fade-up" data-aos-delay="100">نتعلم اليوم،<br>نقود الغد</h2>
+        <p data-aos="fade-up" data-aos-delay="200">
+            مرحبًا بك في منصة الهيثم التعليمية، الحل الأمثل لتجربة تعلم رقمية شاملة.
+            تهدف منصتنا إلى تبسيط العملية التعليمية ودعم المعلمين والطلاب بأدوات ذكية
+            تساعدهم على النجاح والتفوق.
+        </p>
+        <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
+            @if (user == null)
+            {
+                <a asp-action="Login" asp-controller="Account" class="btn-get-started">ابدأ الآن</a>
+            }
+        </div>
+    </div>
+
+</section>
+<!-- قسم من نحن -->
+<section id="about" class="about section">
+
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="100">
+                <img src="~/assets/img/about.jpg" class="img-fluid" alt="">
+            </div>
+
+            <div class="col-lg-6 order-2 order-lg-1 content" data-aos="fade-up" data-aos-delay="200">
+                <h3>فيما يلي بعض الخدمات المتميزة التي تقدمها منصتنا لتلبية احتياجاتك التعليمية بسهولة وكفاءة:</h3>
+                <ul>
+                    <li><i class="bi bi-check-circle"></i> <span>النظام ينشئ مجتمعًا صغيرًا يجمع بين المعلم والطلاب لتعزيز التواصل.</span></li>
+                    <li><i class="bi bi-check-circle"></i> <span>يدعم التعلم من خلال التمارين والتدريبات.</span></li>
+                    <li><i class="bi bi-check-circle"></i> <span>يمكن للمعلم إنشاء بنك أسئلة خاص بالمقرر.</span></li>
+                    <li><i class="bi bi-check-circle"></i> <span>يتلقى المعلم تغذية راجعة فورية من نتائج الامتحانات.</span></li>
+                    <li><i class="bi bi-check-circle"></i> <span>يمكن إنشاء اختبارات قصيرة ونهائية، مع تحكم المعلم في الوحدات وعدد الأسئلة من كل نوع.</span></li>
+                </ul>
+                <a href="#" class="read-more"><span>اقرأ المزيد</span><i class="bi bi-arrow-right"></i></a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- قسم الإحصائيات -->
+<section id="counts" class="section counts light-background">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="1232" data-purecounter-duration="1" class="purecounter"></span>
+                    <p>طلاب</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="64" data-purecounter-duration="1" class="purecounter"></span>
+                    <p>دورات</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="42" data-purecounter-duration="1" class="purecounter"></span>
+                    <p>فعاليات</p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="stats-item text-center w-100 h-100">
+                    <span data-purecounter-start="0" data-purecounter-end="24" data-purecounter-duration="1" class="purecounter"></span>
+                    <p>مدربون</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- قسم الميزات -->
+<section id="features" class="features section">
+    <div class="container">
+        <div class="row gy-4">
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-eye" style="color: #ffbb2c; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">رؤية واضحة</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-infinity" style="color: #5578ff; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">تعلم مستمر</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-mortarboard" style="color: #e80368; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">محتوى تعليمي</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-nut" style="color: #e361ff; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">سهولة الاستخدام</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-shuffle" style="color: #47aeff; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">تنوع المحتوى</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="600">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-star" style="color: #ffa76e; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">جودة عالية</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="700">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-x-diamond" style="color: #11dbcf; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">دورات شاملة</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="800">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-camera-video" style="color: #4233ff; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">فيديوهات تعليمية</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="900">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-command" style="color: #b2904f; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">أدوات ذكية</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="1000">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-dribbble" style="color: #b20969; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">مجتمع تعليمي</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="1100">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-activity" style="color: #ff5828; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">تحليل الأداء</a></h3>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-4" data-aos="fade-up" data-aos-delay="1200">
+                <div class="features-item d-flex align-items-center gap-2">
+                    <i class="bi bi-brightness-high" style="color: #29cc61; font-size: 2rem;"></i>
+                    <h3 class="mb-0"><a href="#" class="stretched-link text-decoration-none">بيئة محفزة</a></h3>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- قسم الدورات -->
+<section id="courses" class="courses section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>الدورات</h2>
+        <p>أشهر الدورات</p>
+    </div>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
+                <div class="course-item">
+                    <img src="~/assets/img/course-1.jpg" class="img-fluid" alt="...">
+                    <div class="course-content">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <p class="category">تطوير الويب</p>
+                            <p class="price">$169</p>
+                        </div>
+                        <h3><a href="course-details.html">تصميم المواقع</a></h3>
+                        <p class="description">تعلم كيفية إنشاء واجهات مستخدم تفاعلية باستخدام أحدث تقنيات الويب.</p>
+                        <div class="trainer d-flex justify-content-between align-items-center">
+                            <div class="trainer-profile d-flex align-items-center">
+                                <img src="~/assets/img/trainers/trainer-1-2.jpg" class="img-fluid" alt="">
+                                <a href="" class="trainer-link">أنطونيو</a>
+                            </div>
+                            <div class="trainer-rank d-flex align-items-center">
+                                <i class="bi bi-person user-icon"></i>&nbsp;50
+                                &nbsp;&nbsp;
+                                <i class="bi bi-heart heart-icon"></i>&nbsp;65
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0" data-aos="zoom-in" data-aos-delay="200">
+                <div class="course-item">
+                    <img src="~/assets/img/course-2.jpg" class="img-fluid" alt="...">
+                    <div class="course-content">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <p class="category">التسويق</p>
+                            <p class="price">$250</p>
+                        </div>
+                        <h3><a href="course-details.html">تحسين محركات البحث</a></h3>
+                        <p class="description">استراتيجيات فعالة لزيادة ظهور موقعك في نتائج البحث.</p>
+                        <div class="trainer d-flex justify-content-between align-items-center">
+                            <div class="trainer-profile d-flex align-items-center">
+                                <img src="~/assets/img/trainers/trainer-2-2.jpg" class="img-fluid" alt="">
+                                <a href="" class="trainer-link">لانا</a>
+                            </div>
+                            <div class="trainer-rank d-flex align-items-center">
+                                <i class="bi bi-person user-icon"></i>&nbsp;35
+                                &nbsp;&nbsp;
+                                <i class="bi bi-heart heart-icon"></i>&nbsp;42
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0" data-aos="zoom-in" data-aos-delay="300">
+                <div class="course-item">
+                    <img src="~/assets/img/course-3.jpg" class="img-fluid" alt="...">
+                    <div class="course-content">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <p class="category">المحتوى</p>
+                            <p class="price">$180</p>
+                        </div>
+                        <h3><a href="course-details.html">كتابة المحتوى</a></h3>
+                        <p class="description">اكتسب مهارات الكتابة التسويقية لإنشاء محتوى يجذب الانتباه.</p>
+                        <div class="trainer d-flex justify-content-between align-items-center">
+                            <div class="trainer-profile d-flex align-items-center">
+                                <img src="~/assets/img/trainers/trainer-3-2.jpg" class="img-fluid" alt="">
+                                <a href="" class="trainer-link">براندون</a>
+                            </div>
+                            <div class="trainer-rank d-flex align-items-center">
+                                <i class="bi bi-person user-icon"></i>&nbsp;20
+                                &nbsp;&nbsp;
+                                <i class="bi bi-heart heart-icon"></i>&nbsp;85
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- قسم المدربين -->
+<section id="trainers-index" class="section trainers-index">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
+                <div class="member">
+                    <img src="~/assets/img/trainers/trainer-1.jpg" class="img-fluid" alt="">
+                    <div class="member-content">
+                        <h4>والتر وايت</h4>
+                        <span>تطوير الويب</span>
+                        <p>خبير في تصميم وتطوير المواقع باستخدام أحدث التقنيات.</p>
+                        <div class="social">
+                            <a href=""><i class="bi bi-twitter-x"></i></a>
+                            <a href=""><i class="bi bi-facebook"></i></a>
+                            <a href=""><i class="bi bi-instagram"></i></a>
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
+                <div class="member">
+                    <img src="~/assets/img/trainers/trainer-2.jpg" class="img-fluid" alt="">
+                    <div class="member-content">
+                        <h4>سارة جينسون</h4>
+                        <span>التسويق</span>
+                        <p>خبيرة في التسويق الرقمي وتطوير العلامة التجارية.</p>
+                        <div class="social">
+                            <a href=""><i class="bi bi-twitter-x"></i></a>
+                            <a href=""><i class="bi bi-facebook"></i></a>
+                            <a href=""><i class="bi bi-instagram"></i></a>
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
+                <div class="member">
+                    <img src="~/assets/img/trainers/trainer-3.jpg" class="img-fluid" alt="">
+                    <div class="member-content">
+                        <h4>ويليام أندرسون</h4>
+                        <span>المحتوى</span>
+                        <p>مختص في كتابة المحتوى الإبداعي والتسويقي للمنصات التعليمية.</p>
+                        <div class="social">
+                            <a href=""><i class="bi bi-twitter-x"></i></a>
+                            <a href=""><i class="bi bi-facebook"></i></a>
+                            <a href=""><i class="bi bi-instagram"></i></a>
+                            <a href=""><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

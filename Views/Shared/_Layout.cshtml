@@ -1,0 +1,398 @@
+﻿@* //_Layout.cshtml
+ *@@using Hitham.DTO
+@using Hitham.Data
+@using Hitham.Utility
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.Data.SqlClient
+@using Microsoft.EntityFrameworkCore
+@inject UserManager<UserModel> userManager
+@inject ApplicationDBContext context
+
+@{
+    var user = await userManager.GetUserAsync(User);
+    string role = "Student";
+    if (user is not null)
+    {
+        role = user.UserGroupId == 2 ? "Teacher" : "Student";
+    }
+
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Vendor CSS Files -->
+    <link href="~/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="~/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+    <!-- Main CSS File -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/assets/css/main.css" rel="stylesheet">
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css" />
+    <!-- DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <!-- FontAwesome لأيقونات الرسائل -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <style>
+
+    
+
+       
+    </style>
+
+    <!-- Load jQuery and toastr.js once in the layout -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+</head>
+<body>
+
+    <!-- toastr -->
+    <partial name="_Notification" />
+
+    <nav id="header" class="header d-flex align-items-center sticky-top">
+        <div class="container-fluid container-xl position-relative d-flex align-items-center gap-3">
+
+            <!-- الشعار -->
+            <a asp-action="Index" asp-controller="Home" asp-area="" class="logo d-flex align-items-center ms-auto" style="height: 80px;">
+                <img src="~/images/logo.png" alt="Logo" class="img-fluid" style="max-height: 100px; width: auto;" />
+            </a>
+
+            <!-- القائمة -->
+            <nav id="navmenu" class="navmenu">
+                <ul class="" id="UlNavBar" style="top:50px;">
+                    <li class="nav-item"><a asp-action="Index" asp-controller="Home" asp-area="" class="nav-link fs-5 fw-semibold px-3">الرئيسية</a></li>
+                    <li class="nav-item"><a asp-action="about" asp-controller="Home" asp-area="" class="nav-link fs-5 fw-semibold px-3">من نحن</a></li>
+                    <li class="nav-item"><a asp-action="MyCourses" asp-controller="Home" asp-area="@role" class="nav-link active fs-5 fw-semibold px-3">دوراتي</a></li>
+
+                    @if (role == "Student")
+                    {
+                        <li class="nav-item"><a asp-action="Index" asp-controller="Suggestions" asp-area="@role" class="nav-link fs-5 fw-semibold px-3">المقترحات </a></li>
+                    }
+
+                    <li class="nav-item"><a asp-action="Trainers" asp-controller="Home" asp-area="" class="nav-link fs-5 fw-semibold px-3">المدربون</a></li>
+                    <li class="nav-item"><a asp-action="Events" asp-controller="Home" asp-area="" class="nav-link fs-5 fw-semibold px-3">الفعاليات</a></li>
+                    <li class="nav-item"><a asp-action="Contact" asp-controller="Home" asp-area="" class="nav-link fs-5 fw-semibold px-3">تواصل معنا</a></li>
+                </ul>
+                 <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+
+            <!-- أيقونات الإشعارات والملف الشخصي -->
+            <div class="d-flex align-items-center gap-3 fs-5 me-auto" id="right">
+                <nav id="iconnavmenu" class="navmenu_icons">
+                    <ul>
+                            <li>
+                            <a id="themeToggle" class="fs-5"> <i class="bi bi-brightness-low "></i> </a>
+                            </li>
+
+                            @if(user is null)
+                            {
+                            <li>
+                               <a class="btn-getstarted m-0 px-4" asp-action="Login" asp-controller="Account">ابدأ الآن</a>
+                            </li>
+                            }
+                            else
+                            {
+                            
+                            <!-- Notification  -->
+                            <li class="dropdown">
+                                <a href="#">
+                                    <i class="bi bi-bell-fill fs-5"></i>
+                                    <span class="badge position-absolute rounded-circle badge-notification bg-danger" style="font-size: 9px; top: -1px; left: 10px;border:2px solid white; display:none;" id="numberNotification"></span>
+                                </a>
+                                <ul>
+                                    <div class="title-wrap d-flex align-items-center justify-content-between px-3 pt-2">
+                                        <strong class="title mb-0 fs-5">الاشعارات</strong>
+                                        <a href="#" id="markAllRead" class="small ml-auto">قرائة الجميع</a>
+                                    </div>
+
+                                    @if (user is not null)
+                                    {
+                                        if (user.UserGroupId == 3)
+                                        {
+                                            <partial name="_Student" />
+                                        }
+                                        else
+                                        {
+                                            <partial name="_Teacher" />
+                                        }
+                                    }
+                                    <li> 
+                                        <a style="font-size:14px;" class="dropdown-item text-center " asp-action="ShowNotification" asp-area="@role" asp-controller="Home">عرض الكل</a>
+                                    </li>
+                                </ul>
+
+                            </li>
+
+                            <!--    user nav -->
+                            <li class="dropdown">
+                                <a href="#" class="txt-primary">
+                                    @if (!String.IsNullOrEmpty(user.Imageurl))
+                                {
+                                        <img style="max-height: 48px; max-width: 48px;" src="@(ConstantVals.ImagesContrains.UsersFolderPath+ user.Imageurl)" class="rounded-circle" alt="" loading="lazy" />
+                                }
+                                else
+                                {
+                                    <i class="bi bi-person-circle  fs-1"></i>
+                                }
+                            </a>
+                                <ul>
+                                    <li>
+                                        <a asp-action="EditProfile" asp-controller="Home"
+                                        class="dropdown-item  d-flex justify-content-start align-items-center gap-2">
+                                            <i class="bi bi-person-circle fs-5"></i>
+                                            <span>ملفي الشخصي</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item  d-flex justify-content-start align-items-center gap-2">
+                                            <i class="bi bi-gear-wide-connected fs-5"></i>
+                                            <span>الإعدادات</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a asp-action="Siginout" asp-controller="Account"
+                                        class="dropdown-item  d-flex justify-content-start align-items-center gap-2">
+                                            <i class="bi bi-box-arrow-right fs-5"></i>
+                                            <span>تسجيل الخروج</span>
+                                        </a>                                    
+                                    </li>
+                                </ul>
+                            </li>
+                        
+                        }
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+    </nav>
+  
+    @if (user is not null)
+    {
+        if (user.UserGroupId == 3)
+        {
+            <partial name="_StudentModel" />
+        }
+        else
+        {
+            <partial name="_TeacherModel" />
+
+        }
+    }
+
+
+
+    <main role="main">
+        @RenderBody()
+    </main>
+    <footer id="footer" class="footer position-relative light-background">
+        <div class="container footer-top">
+            <div class="row gy-4">
+                <!-- حول الموقع -->
+                <div class="col-lg-4 col-md-6 footer-about">
+                    <a asp-action="Index" asp-controller="Home"  class="logo d-flex align-items-center">
+                        <span class="sitename">الهيثم</span>
+                    </a>
+                    <div class="footer-contact pt-3">
+                        <p>شارع الرشيد - ابو بكر</p>
+                        <p>غزة - النصيرات  </p>
+                        <p class="mt-3"><strong>الهاتف:</strong> <span dir="ltr">+972 599664719</span></p>
+                        <p><strong>البريد الإلكتروني:</strong> <span dir="ltr">info@hitham.co</span></p>
+                    </div>
+                    <div class="social-links d-flex mt-4">
+                        <a href="https://www.twitter.com/" target="_blank"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://www.facebook.com/" target="_blank"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.instagram.com/" target="_blank"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.linkedin.com/" target="_blank"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- روابط مفيدة -->
+                <div class="col-lg-2 col-md-3 footer-links">
+                    <h4>روابط مفيدة</h4>
+                    <ul>
+                        <li><a asp-action="Index" asp-controller="Home">الرئيسية</a></li>
+                        <li><a asp-action="about" asp-controller="Home">من نحن</a></li>
+                        <li><a asp-action="Events" asp-controller="Home">الفعاليات</a></li>
+                        <li><a asp-action="Contact" asp-controller="Home">تواصل معنا</a></li>
+                        <li><a asp-action="Trainers" asp-controller="Home">المدربون</a></li>
+                    </ul>
+                </div>
+
+                <!-- خدماتنا -->
+                <div class="col-lg-2 col-md-3 footer-links">
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#">تصميم مواقع</a></li>
+                        <li><a href="#">تطوير مواقع</a></li>
+                        <li><a href="#">إدارة المنتجات</a></li>
+                        <li><a href="#">التسويق</a></li>
+                        <li><a href="#">التصميم الجرافيكي</a></li>
+                    </ul>
+                </div>
+
+                <!-- النشرة البريدية -->
+                <div class="col-lg-4 col-md-12 footer-newsletter">
+                    <h4>النشرة البريدية</h4>
+                    <p>اشترك في نشرتنا البريدية لتصلك أحدث الأخبار حول منتجاتنا وخدماتنا!</p>
+                    <form action="forms/newsletter.php" method="post" class="php-email-form">
+                        <div class="newsletter-form">
+                            <input type="email" name="email" placeholder="أدخل بريدك الإلكتروني">
+                            <input type="submit" class="px-4" value="&nbsp &nbsp &nbsp اشترك &nbsp &nbsp &nbsp">
+                        </div>
+                        <div class="loading">جاري التحميل</div>
+                        <div class="error-message"></div>
+                        <div class="sent-message">تم إرسال طلب الاشتراك. شكرًا لك!</div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- حقوق الطبع -->
+        <div class="container copyright text-center mt-4">
+            <p>© <span>حقوق الطبع والنشر</span> <strong class="px-1 sitename">الهيثم</strong> <span>جميع الحقوق محفوظة</span></p>
+            <div class="credits">
+                صمم بواسطة <a href="http://www.hitham.co">Hitham Team</a>
+            </div>
+        </div>
+
+    </footer>
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+
+    <div id="preloader"></div>
+    <script src="~/assets/vendor/aos/aos.js"></script>
+    <script src="~/assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.min.js"></script>
+
+    @* loading *@
+    <script src="~/assets/js/main.js"></script>
+    <script src="~/js/theme.js"></script>
+
+    @if (user is not null)
+    {
+
+        <script src="~/assets/js/secend.js"></script>
+        if (user.UserGroupId == 3)
+        {
+            <partial name="_StudentScript" />
+        }
+        else
+        {
+            <partial name="_TeacherScript" />
+
+        }
+    }
+    
+    <script>
+            // function toggleNavBar() {
+            //     let ul = document.getElementById('UlNavBar')
+            //     ul.classList.toggle("activat");
+            //     if (ul.classList.contains("activat")) {
+            //         ul.style.maxHeight = "1000px";
+            //     } else {
+            //         ul.style.maxHeight = "0px";
+            //     }
+            // }
+
+             document.addEventListener("DOMContentLoaded", function () 
+             {
+                //     const currentPath = window.location.pathname.toLowerCase();
+                //     const navLinks = document.querySelectorAll("#UlNavBar a");
+
+                //     navLinks.forEach(link => {
+                //         const href = link.getAttribute("href")?.toLowerCase();
+
+                // if (href && (currentPath.toLowerCase() === href || currentPath.toLowerCase().endsWith(href))) {
+                //                     link.classList.add("active");
+                //         } else {
+                //             link.classList.remove("active");
+                //         }
+               });
+
+
+            const markAllBtn = document.getElementById("markAllRead");
+            const userId = "@user?.Id";
+
+            if (markAllBtn && userId) 
+            {
+                markAllBtn.addEventListener("click", async (e) => 
+                {
+                    e.preventDefault();
+
+                    try 
+                    {
+                            const res = await fetch(`/api/notification/mark-all-read/${userId}`, {
+                                method: "POST"
+                            });
+
+                        if (res.ok) 
+                        {
+
+                            // document.querySelectorAll("#notificationList li").forEach(li => {
+                            //     li.classList.add("notification-read");
+                            //     li.classList.remove("notification-unread");
+                            // });
+
+                            const badge = document.getElementById("numberNotification");
+                            if (badge) badge.style.display = "none";
+
+                             const notificationList = document.getElementById("notificationList");
+
+                               if (notificationList)
+                               {
+                                    [...notificationList.children].forEach(child => {
+                                        if (child.id !== "notificationTemplate") {
+                                            child.remove();
+                                         }
+                                    });
+
+                                  if (notificationList.querySelectorAll("li:not(#notificationTemplate)").length === 0) 
+                                  {
+                                     const li = document.createElement("li");
+                                      li.className = "text-center py-2 text-muted";
+                                      li.style.fontSize = "14px";
+                                      li.textContent = "لا يوجد اشعارات";
+                                      notificationList.appendChild(li);
+                                  }
+                                }
+
+                               const mainPageNotificationList = document.getElementById("notificationItems");
+                               if (mainPageNotificationList)
+                               {
+                                    if (typeof loadNotifications === 'function') {
+                                    loadNotifications(currentPage);
+                                    }
+                                }
+                    
+                        }
+                    } catch (err) {
+                        console.error("Error marking all as read", err);
+                    }
+                });
+            }
+
+    </script>
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

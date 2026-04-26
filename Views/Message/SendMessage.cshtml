@@ -1,0 +1,386 @@
+﻿@using Hitham.ViewModel
+
+@model SendMessageViewModel
+@{
+    if (User.IsInRole("Admin"))
+    {
+        ViewData["Title"] = "إرسال رسالة للمستخدمين";
+    }
+    else if (User.IsInRole("Teacher"))
+    {
+        ViewData["Title"] = "إرسال رسالة للطلاب";
+    }
+    else
+    {
+        ViewData["Title"] = "إرسال رسالة";
+    }
+}
+
+<style>
+    body {
+        font-family: 'Almarai', sans-serif;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        table th,
+        table td {
+            padding: 10px !important;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+            font-size: 15px;
+            min-width: 120px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+
+
+    .table thead th {
+        background-color: #f1f3f5;
+        color: #333;
+        vertical-align: middle;
+        font-size: 0.95rem;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f5f9ff;
+    }
+
+    table .btn {
+        margin-right: 5px;
+        border-radius: 5px;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-col-actions {
+        min-width: 250px;
+        white-space: nowrap;
+    }
+
+    a.CustimBtn.active {
+        background-color: var(--bs-primary) !important;
+        color: white !important;
+    }
+    .dataTables_length{
+        margin-bottom:20px !important;
+    }
+
+ 
+
+</style>
+<!-- إضافة CSS لـ DataTables -->
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+
+<!-- إضافة مكتبة jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- إضافة مكتبة DataTables -->
+<script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+
+
+
+<div class="d-flex justify-content-center flex-wrap gap-3 " style="margin-top: 80px; margin-bottom:70px"> 
+    @await Html.PartialAsync("~/Areas/Teacher/Views/Shared/_CourseContant.cshtml",(long)Model.CourseId) 
+ </div>
+
+
+
+<div class="container mt-5">
+
+    <div class="flex-grow-1 d-flex align-items-center gap-2 gap-sm-4">
+        <button class="CustimBtn d-flex align-items-center justify-content-center align-self-baseline" style="width: 50px; height: 50px;" onclick="history.back()">
+            <i class="fas bi bi-arrow-right-short text-white" style="font-size: 2rem;mix-blend-mode: color-dodge;"></i>
+        </button>
+        <p class="display-5 fw-bold text-slategray mb-4">@ViewData["Title"]</p>
+    </div>
+
+
+<div class="card tbl-card my-4 shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="studentsTable" class="table table-hover table-borderless mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="d-flex " style="justify-content:center; width:100%; ">
+                                <div  class="form-check  ">
+                                    <input class="form-check-input user-checkbox" type="checkbox" id="selectAll" />
+                            </div>
+                        </th>
+                        <th class="text-center">الصورة</th>
+                            <th class="text-center">الاسم</th>
+                            <th class="text-center">إرسال رسالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr>
+                             <td class="d-flex " style="justify-content:center; width:100%;  ">
+                                <div class="form-check">
+                                    @if (!string.IsNullOrEmpty(user.TelegramChatId))
+                                    {
+                                            <input type="checkbox" class="form-check-input user-checkbox"
+                                                   data-telegramchatid="@user.TelegramChatId"
+                                                   data-email="@user.Email ?? ''"
+                                                   data-name="@user.Name" />
+
+                                    }
+                                    else
+                                    {
+                                        <input class="form-check-input user-checkbox" type="checkbox" disabled
+                                               data-email="@user.Email ?? ''"
+                                               data-name="@user.Name">
+                                    }
+                                </div>
+                            </td>
+                            <td>
+                                <img src="@user.ImageUrl" class="rounded-circle" style="width:50px; height:50px;" />
+                            </td>
+                            <td class="fw-bold">@user.Name</td>
+                            <td class="d-flex "  style="justify-content:center; ">
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-primary" title="Telegram"
+                                            onclick="openMessageBox('@user.TelegramChatId', '@user.Name', 'Telegram')">
+                                        <i class="fab fa-telegram"></i>
+                                    </button>
+                               @*      <button class="btn btn-sm btn-danger" title="Gmail"
+                                            onclick="openMessageBox('@user.Email', '@user.Name', 'Gmail')">
+                                        <i class="far fa-envelope"></i>
+                                    </button> *@
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            </div>
+    </div>
+</div>
+
+
+</div>
+
+<div class="mt-3 text-center" style="margin-bottom: 100px;">
+    <i class="fab fa-telegram text-primary mx-3 cursor-pointer"
+       title="إرسال جماعي عبر Telegram"
+       style="font-size: 2rem;"
+       onclick="openBulkMessageBox('Telegram')"></i>
+
+  @*   <i class="far fa-envelope text-danger mx-3 cursor-pointer"
+       title="إرسال جماعي عبر Gmail"
+       style="font-size: 2rem;"
+       onclick="openBulkMessageBox('Gmail')"></i> *@
+</div>
+
+<!-- نافذة كتابة الرسالة -->
+<div id="messagePopup" style="display:none; position:fixed; top:20%; left:50%; transform:translateX(-50%);
+     background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.2); z-index:9999; width:350px;">
+    <h5 id="2" class="mb-3"></h5>
+    <div id="receiverDetails" style="font-size: 14px; color: #555; margin-bottom: 15px;"></div>
+    <textarea id="messageText" rows="4" class="form-control mb-3" placeholder="اكتب رسالتك هنا..."></textarea>
+    <button class="btn btn-primary" onclick="sendMessage()">إرسال</button>
+    <button class="btn btn-secondary" onclick="$('#messagePopup').hide()">إلغاء</button>
+</div>
+
+<script>
+    let currentReceiver = "";
+    let currentMethod = "";
+    let currentReceiverName = "";
+    let selectedReceivers = [];
+    let currentTeacherPhone = '@ViewBag.CurrentTeacherPhone';
+      function openMessageBox(receiver, name, method, teacherPhone) {
+        currentReceiver = receiver;
+        currentMethod = method;
+        currentReceiverName = name;
+        currentTeacherPhone = teacherPhone;
+
+        // مسح المستلمين المحددين سابقاً حتى لا يؤثروا على الإرسال الفردي
+        selectedReceivers = [];
+
+        $('#msgChannel').text("إرسال عبر: " + method);
+
+        if (method === "Telegram") {
+            $('#receiverDetails').text(receiver ? `رقم التشات: ${receiver}` : "رقم التشات غير متاح");
+        } else if (method === "Gmail") {
+            $('#receiverDetails').text(receiver ? `البريد الإلكتروني: ${receiver}` : "البريد الإلكتروني غير متاح");
+        }
+
+        $('#messageText').val('');
+        $('#messagePopup').show();
+    }
+
+
+
+    $('#selectAll').on('change', function () {
+        $('.user-checkbox').prop('checked', $(this).is(':checked'));
+    });
+
+                   function openBulkMessageBox(method) {
+        selectedReceivers = [];
+        let skippedReceivers = [];
+
+        $('.user-checkbox:checked').each(function () {
+          let receiver = method === 'Telegram'
+    ? String($(this).data('telegramchatid'))  // تحويل الرقم إلى نص
+    : $(this).data('email');
+
+            let name = $(this).data('name');
+
+            if (receiver && receiver.toString().trim() !== '') {
+                selectedReceivers.push({ receiver, name });
+            } else {
+                skippedReceivers.push(name);
+            }
+        });
+
+        if (selectedReceivers.length === 0) {
+            alert("لم يتم اختيار أي مستلم لديه بيانات صالحة للإرسال");
+            return;
+        }
+
+        currentTeacherPhone = '@ViewBag.CurrentTeacherPhone';
+        currentMethod = method;
+        $('#msgChannel').text("إرسال جماعي عبر: " + method);
+    let count = selectedReceivers.length > 0 ? selectedReceivers.length - 1 : 0;
+    $('#receiverDetails').text(`عدد المستلمين: ${count}`);
+
+        $('#messageText').val('');
+        $('#messagePopup').show();
+
+
+        if (skippedReceivers.length > 0) {
+            alert("تم تخطي المستلمين التالية أسماؤهم لعدم وجود بيانات صالحة: \n" + skippedReceivers.join(", "));
+        }
+    }
+
+
+    function sendMessage() {
+        const msg = $('#messageText').val();
+        if (!msg) {
+            alert("يرجى كتابة الرسالة");
+            return;
+        }
+
+        if (selectedReceivers.length > 0) {
+            let sentCount = 0;
+            let skippedUsers = [];
+
+         let promises = selectedReceivers.map(r => {
+    return new Promise((resolve) => {
+       if (!r.receiver || String(r.receiver).trim() === '') {
+        skippedUsers.push(r.name);
+        resolve();
+        return;
+    }
+
+                    $.ajax({
+                        url: '@Url.Action("SendMessageAjax", "Message")',
+                        type: 'POST',
+                        data: {
+                            receiver: r.receiver,
+                            message: msg,
+                            method: currentMethod,
+                            teacherPhone: currentTeacherPhone
+                        },
+                        success: function () {
+                            sentCount++;
+                            resolve();
+                        },
+                        error: function () {
+                            skippedUsers.push(r.name);
+                            resolve();
+                        }
+                    });
+                });
+            });
+
+            Promise.all(promises).then(() => {
+                let msgText = `تم إرسال الرسائل بنجاح لعدد: ${sentCount}`;
+                if (skippedUsers.length > 0) {
+                    msgText += `\nتم تخطي هؤلاء المستخدمين لعدم وجود بيانات صالحة: ${skippedUsers.join(', ')}`;
+                }
+                alert(msgText);
+                $('#messagePopup').hide();
+            });
+
+        } else {
+
+            if (!currentReceiver || currentReceiver.trim() === '') {
+                alert("لا يمكن الإرسال، المستلم لا يمتلك بيانات صالحة");
+                return;
+            }
+
+            sendSingleMessage(currentReceiver, msg, currentMethod);
+            alert("تم إرسال الرسالة بنجاح!");
+            $('#messagePopup').hide();
+        }
+    }
+
+    function sendSingleMessage(receiver, msg, method) {
+        $.ajax({
+            url: '@Url.Action("SendMessageAjax", "Message")',
+            type: 'POST',
+            data: {
+                receiver: receiver,
+                message: msg,
+                method: method,
+                teacherPhone: currentTeacherPhone
+            }
+        });
+    }
+
+        $(document).ready(function() {
+        let table = $('#studentsTable').DataTable({
+            paging: true,
+            searching: true,
+            ordering: false,
+            info: true,
+            language: {
+                sSearch: "ابحث:",
+                sLengthMenu: "عرض _MENU_ مدخلات",
+                sInfo: "إظهار _START_ إلى _END_ من _TOTAL_ مدخلات",
+                sInfoEmpty: "إظهار 0 إلى 0 من 0 مدخلات",
+                sInfoFiltered: "(تم تصفيته من _MAX_ مدخلات إجمالية)",
+                oPaginate: {
+                    sNext: "التالي",
+                    sPrevious: "السابق"
+                }
+            }
+        });
+
+ 
+        $('#selectAll').on('change', function () {
+            $('.user-checkbox').prop('checked', $(this).is(':checked'));
+        });
+
+        table.on('draw', function () {
+            $('#selectAll').prop('checked', false);  
+        });
+    });
+        
+    $(document).on('change', '.user-checkbox', function () {
+        if (!$(this).is('#selectAll')) {
+            if (!$(this).is(':checked')) {
+                $('#selectAll').prop('checked', false);
+            } else {
+            
+                if ($('.user-checkbox:not(#selectAll):not(:checked)').length === 0) {
+                    $('#selectAll').prop('checked', true);
+                }
+            }
+        }
+    });
+
+</script>

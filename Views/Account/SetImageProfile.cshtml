@@ -1,0 +1,129 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model RegisterViewModel
+@{
+    Layout = "/Views/Shared/_LoginLayout.cshtml";
+    ViewData["Title"] = "تعيين صورة الملف الشخصي";
+}
+
+<!-- Cropper.js CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" />
+<link href="~/css/setpicture.css" rel="stylesheet" />
+<link href="~/css/profileedit.css" rel="stylesheet" />
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="col-md-8 col-lg-6 col-xl-5 bg-white rounded shadow p-4">
+        <form id="step1" method="post" enctype="multipart/form-data" asp-controller="Account" asp-action="SetImageProfile">
+            <h4 class="text-center mb-4 text-primary">اختر صورة الملف الشخصي</h4>
+
+            <div class="text-center mb-4">
+                <label for="imageInput" class="d-block position-relative" style="cursor:pointer;">
+                    <div class="rounded-circle overflow-hidden mx-auto" style="width: 150px; height: 150px; background: #f0f0f0;">
+                        <div id="finalImageContainer" class="w-100 h-100 d-flex justify-content-center align-items-center">
+                            <svg id="svgIcon" xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="#999" viewBox="0 0 24 24">
+                                <circle cx="12" cy="13" r="3" stroke="#888" stroke-width="1.5" />
+                                <path d="M3 13c0-2.8 0-4.2.7-5.2.3-.5.7-.9 1.2-1.2C6 6 7.4 6 10.2 6H14c2.8 0 4.2 0 5.2.7.5.3.9.7 1.2 1.2C21 8.8 21 10.2 21 13c0 2.8 0 4.2-.7 5.2-.3.5-.7.9-1.2 1.2-1 .7-2.4.7-5.2.7h-4c-2.8 0-4.2 0-5.2-.7-.5-.3-.9-.7-1.2-1.2C3.2 17.2 3 16.8 3 16.2" stroke="#888" stroke-width="1.5" stroke-linecap="round" />
+                            </svg>
+                            <img id="finalImage" style="display:none;" class="w-100 h-100 object-fit-cover" />
+                        </div>
+                    </div>
+                </label>
+                <input id="imageInput" asp-for="ImageUrl" type="file" accept="image/*" class="d-none" onchange="previewImage(event)" />
+            </div>
+
+            <p class="text-muted text-center">انقر على الصورة لاختيار صورة جديدة</p>
+
+            <div class="text-center mb-3">
+                <a asp-action="Login" asp-controller="Home" class="text-muted text-decoration-none">
+                    لا أرغب بتعيين صورة <span class="text-primary">تخطي</span>
+                </a>
+            </div>
+
+            <button type="submit" id="nextStep" class="btn btn-primary w-100 btn-lg">التالي</button>
+        </form>
+    </div>
+</div>
+
+<!-- Modal لقص الصورة -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-white rounded">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="imageModalLabel">قص الصورة</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="cropper-container">
+                    <img id="cropImage" class="w-100 h-100 object-fit-contain" />
+                </div>
+                <button class="btn btn-outline-light mt-3" onclick="document.getElementById('imageInput').click()" data-bs-dismiss="modal">تغيير الصورة</button>
+            </div>
+            <div class="modal-footer border-0 justify-content-between">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                <button type="button" class="btn btn-success" onclick="saveCroppedImage()">تأكيد</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script>
+    let cropper;
+
+    function previewImage(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        // التحقق من نوع الصورة
+        if (!file.type.startsWith("image/")) {
+            alert("يرجى اختيار ملف صورة فقط.");
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            document.getElementById("cropImage").src = e.target.result;
+            new bootstrap.Modal(document.getElementById("imageModal")).show();
+            setTimeout(() => {
+                if (cropper) cropper.destroy();
+                cropper = new Cropper(document.getElementById("cropImage"), {
+                    aspectRatio: 1,
+                    viewMode: 1,
+                    autoCropArea: 1,
+                    dragMode: 'move',
+                    background: false,
+                    guides: false,
+                    cropBoxResizable: false,
+                    cropBoxMovable: false,
+                    ready() {
+                        const cropBox = document.querySelector(".cropper-crop-box");
+                        const viewBox = document.querySelector(".cropper-view-box");
+                        cropBox.style.borderRadius = "50%";
+                        viewBox.style.borderRadius = "50%";
+                    }
+                });
+            }, 500);
+        };
+        reader.readAsDataURL(file);
+        event.target.value = ''; // إعادة تعيين القيمة لتفعيل الاختيار مرة أخرى
+    }
+
+    function saveCroppedImage() {
+        const canvas = cropper.getCroppedCanvas({ width: 150, height: 150 });
+        canvas.toBlob(blob => {
+            const file = new File([blob], 'profile.jpg', { type: 'image/jpeg' });
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(file);
+            document.getElementById("imageInput").files = dataTransfer.files;
+
+            const finalImage = document.getElementById("finalImage");
+            finalImage.src = canvas.toDataURL();
+            finalImage.style.display = "block";
+            document.getElementById("svgIcon").style.display = "none";
+
+            bootstrap.Modal.getInstance(document.getElementById("imageModal")).hide();
+        }, 'image/jpeg');
+    }
+</script>

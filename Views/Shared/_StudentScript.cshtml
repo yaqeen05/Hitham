@@ -1,0 +1,144 @@
+﻿<script>
+    calculateNumberNotification();
+
+    let currentLiElement = null;
+
+    function calculateNumberNotification() {
+        const allItems = document.querySelectorAll('.activenotificationnav');
+        const visibleItems = [...allItems].filter(el => el.id !== "notificationTemplate");
+
+        const notifNumber = document.getElementById('numberNotification');
+        notifNumber.textContent = visibleItems.length || 0;
+        notifNumber.style.display = visibleItems.length > 0 ? 'inline-block' : 'none';
+    }
+
+
+    function handleNotificationClick(event, element) {
+        currentLiElement = element.closest('li');
+        showMyNotificationModal(element);
+
+        const notificationItem = element.closest('.activenotificationnav');
+        if (notificationItem) {
+            notificationItem.classList.remove('activenotificationnav');
+        }
+        
+        calculateNumberNotification();
+    }
+
+    function showMyNotificationModal(element) {
+        // const title = element.getAttribute("data-title") || 'Notification';
+        const imageSrc = element.getAttribute("data-image");
+        const description = element.getAttribute("data-description");
+        const CourseId = element.getAttribute("data-CourseId");
+        const notificationId = element.getAttribute("data-notificationId");
+        const type = element.getAttribute("data-type");
+        const senderName = element.getAttribute("data-senderName");
+         const icon = element.getAttribute("data-icon");
+         const title = element.getAttribute("data-title");
+                 //  const placeholder = document.getElementById("emtyImage");
+
+       console.log(" Modal info:", {
+        description,
+        notificationId,
+        courseId: CourseId,
+        type });
+
+        document.getElementById("modalDescription").textContent = description || '';
+       document.getElementById("notificationModalLabel1").innerHTML =  ` <i class="${icon} me-2"></i>${title} `;
+         
+
+        document.getElementById("hiddenCourseId").value = CourseId || '';
+        document.getElementById("hiddenNotificationId").value = notificationId || '';
+
+           if (imageSrc) {
+        const modalImage = document.getElementById("modalImage");
+        const emtyImage = document.getElementById("emtyImage");
+
+        modalImage.src = imageSrc;
+        modalImage.classList.remove('haddin');
+        modalImage.classList.add("img-fluid", "rounded-circle", "bg-primary");
+
+        emtyImage.style.display = "none";
+        emtyImage.textContent = "";
+        emtyImage.style.backgroundColor = "transparent";
+        emtyImage.classList.remove("d-flex", "align-items-center", "justify-content-center", "img-fluid", "rounded-circle", "bg-primary");
+
+    } else {
+        const modalImage = document.getElementById("modalImage");
+        const emtyImage = document.getElementById("emtyImage");
+
+        modalImage.classList.add('haddin');
+        modalImage.style.display = "none";
+
+        emtyImage.style.display = "flex";
+        emtyImage.textContent = (senderName || "").charAt(0).toUpperCase();
+        emtyImage.classList.add("img-fluid", "rounded-circle", "bg-primary", "d-flex", "align-items-center", "justify-content-center");
+    }
+
+        const btn = document.getElementById("goToExamBtn");
+        if (type === "3") {
+            btn.textContent = "Exams Page";
+             btn.href = `/student/home/myexams?cid=${CourseId}`;
+            btn.style.display = "inline-block";
+        } else {
+            btn.textContent = "Course Page";
+            btn.href = `/student/home/ShowCourseDetails/${CourseId}`;
+            btn.style.display = "inline-block";
+        }
+
+        if (notificationId) {
+            fetch(`/api/notification/mark-read/${notificationId}`, {
+                method: "POST"
+            }).then(res => {
+                if (res.ok) {
+                    element.classList.remove("activenotificationnav");
+                    calculateNumberNotification();
+                        const mainPageNotificationList = document.getElementById("notificationItems");
+    if (mainPageNotificationList) {
+        if (typeof loadNotifications === 'function') {
+            loadNotifications(currentPage);
+        }
+    }
+                } else {
+                    console.error("Failed to mark as read.");
+                }
+            });
+        }
+    }
+
+    function deleteNotification() {
+        const notificationId = document.getElementById("hiddenNotificationId").value;
+
+        if (!notificationId) return;
+
+        fetch(`/api/notification/delete/${notificationId}`, {
+            method: "DELETE"
+        }).then(response => {
+            if (response.ok) {
+                const item = document.querySelector(`[data-notificationid="${notificationId}"]`);
+                if (item) item.remove();
+
+                calculateNumberNotification();
+                const modal = bootstrap.Modal.getInstance(document.getElementById('notificationModal1'));
+                modal.hide();
+
+                const mainPageNotificationList = document.getElementById("notificationItems");
+    if (mainPageNotificationList) {
+        if (typeof loadNotifications === 'function') {
+            loadNotifications(currentPage);
+        }
+    }
+            } else {
+                alert("Failed to delete notification.");
+            }
+        });
+    }
+
+
+
+
+
+      
+
+
+</script>

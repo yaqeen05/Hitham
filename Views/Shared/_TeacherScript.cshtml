@@ -1,0 +1,139 @@
+﻿<script>
+    calculateNumberNotification();
+
+    let currentLiElement = null;
+
+    function calculateNumberNotification() {
+        const allItems = document.querySelectorAll('.activenotificationnav');
+        const visibleItems = [...allItems].filter(el => el.id !== "notificationTemplate");
+
+        const notifNumber = document.getElementById('numberNotification');
+        notifNumber.textContent = visibleItems.length || 0;
+        notifNumber.style.display = visibleItems.length > 0 ? 'inline-block' : 'none';
+    }
+
+    function handleNotificationClick(event, element) {
+        currentLiElement = element.closest('li');
+        showMyNotificationModal(element);
+
+        const notificationItem = element.closest('.activenotificationnav');
+        if (notificationItem) {
+            notificationItem.classList.remove('activenotificationnav');
+        }
+
+        calculateNumberNotification();
+    }
+
+    function showMyNotificationModal(element) {
+        const imageSrc = element.getAttribute("data-image");
+        const description = element.getAttribute("data-description");
+        const CourseId = element.getAttribute("data-CourseId");
+        const notificationId = element.getAttribute("data-notificationId");
+        const type = element.getAttribute("data-type");
+
+        const JRID = element.getAttribute("data-JRID");
+        const StudentID = element.getAttribute("data-StudentID");
+        const senderName = element.getAttribute("data-senderName");
+        const icon = element.getAttribute("data-icon");
+        const title = element.getAttribute("data-title");
+
+        // const title = element.getAttribute("data-title");
+
+
+        // document.getElementById("modalTitle").textContent = title || 'Course Title';
+        document.getElementById("modalDescription").textContent = description || '';
+        document.getElementById("hiddenCourseId").value = CourseId || '';
+        document.getElementById("hiddenNotificationId").value = notificationId || '';
+        document.getElementById("hiddenJRID").value = JRID || '';
+        document.getElementById("hiddenStudentID").value = StudentID || '';
+
+        document.getElementById("notificationModalLabel1").innerHTML =  ` <i class="${icon} me-2"></i>${title} `;
+
+
+          if (imageSrc) {
+        const modalImage = document.getElementById("modalImage");
+        const emtyImage = document.getElementById("emtyImage");
+
+        modalImage.src = imageSrc;
+        modalImage.classList.remove('haddin');
+        modalImage.classList.add("img-fluid", "rounded-circle", "bg-primary");
+
+        emtyImage.style.display = "none";
+        emtyImage.textContent = "";
+        emtyImage.style.backgroundColor = "transparent";
+        emtyImage.classList.remove("d-flex", "align-items-center", "justify-content-center", "img-fluid", "rounded-circle", "bg-primary");
+
+    } else {
+        const modalImage = document.getElementById("modalImage");
+        const emtyImage = document.getElementById("emtyImage");
+
+        modalImage.classList.add('haddin');
+        modalImage.style.display = "none";
+
+        emtyImage.style.display = "flex";
+        emtyImage.textContent = (senderName || "").charAt(0).toUpperCase();
+        emtyImage.classList.add("img-fluid", "rounded-circle", "bg-primary", "d-flex", "align-items-center", "justify-content-center");
+    }
+
+
+        // if (type === "1") {
+        //     const modal = new bootstrap.Modal(document.getElementById('notificationModal1'));
+        //     modal.show();
+        // }
+
+        if (notificationId) {
+            fetch(`/api/notification/mark-read/${notificationId}`, {
+                method: "POST"
+            }).then(res => {
+                if (res.ok) {
+                    element.classList.remove("activenotificationnav");
+                    calculateNumberNotification();
+                     const mainPageNotificationList = document.getElementById("notificationItems");
+    if (mainPageNotificationList) {
+        if (typeof loadNotifications === 'function') {
+            loadNotifications(currentPage);
+        }
+    }
+                } else {
+                    console.error("Failed to mark as read.");
+                }
+            });
+        }
+    }
+
+    function submitStatus(statusId) {
+        const JRID = document.getElementById("hiddenJRID").value;
+        const StudentID = document.getElementById("hiddenStudentID").value;
+        const CourseId = document.getElementById("hiddenCourseId").value;
+
+        debugger;
+        const url = '/Teacher/home/JoinRequerment';
+        const formData = new FormData();
+
+        formData.append("JRID", JRID);
+        formData.append("statusId", statusId);
+        formData.append("StudentID", StudentID);
+        formData.append("CourseId", CourseId);
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", url, true);
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                if (currentLiElement) {
+                    currentLiElement.remove();
+                    calculateNumberNotification();
+                }
+       
+            } else {
+                alert("An error occurred while submitting the status.");
+            }
+        };
+
+        xhr.onerror = function () {
+            alert("Request failed. Please try again.");
+        };
+
+        xhr.send(formData);
+    }
+</script>

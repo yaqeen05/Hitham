@@ -1,0 +1,234 @@
+﻿@using Hitham.DTO
+@using Hitham.Data
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.Data.SqlClient
+@using Microsoft.EntityFrameworkCore
+@inject UserManager<UserModel> userManager
+@inject ApplicationDBContext context
+
+
+@{
+    var user1 = await userManager.GetUserAsync(User);
+
+}
+<style>
+
+    #notificationList {
+        padding-left: 0;
+        margin-left: 0;
+        list-style: none;
+    }
+
+        #notificationList li {
+            padding-left: 10px;
+            margin-left: 0;
+        }
+
+
+    .activenotificationnav {
+        background-color: #f0f0f0;
+        transition: background-color 0.3s ease;
+    }
+
+    .notification-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .notification-content {
+        flex-grow: 1;
+        white-space: normal;
+    }
+
+
+    .dropdown-item:hover {
+        background-color: #e9ecef;
+    }
+
+    .notification-text {
+        font-size: 13px;
+        line-height: 1.25rem;
+        color: #4b5563;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
+
+    .haddin {
+        display: none !important;
+    }
+</style>
+
+
+<ul id="notificationList">
+
+    <li id="notificationTemplate" style="display:none;"
+        class="dropdown-item activenotificationnav"
+        data-bs-toggle="modal"
+        data-bs-target="#notificationModal1"
+        data-description=""
+        data-type=""
+        data-StudentID=""
+        data-JRID=""
+        data-image=""
+        data-icon=""
+        data-title=""
+        data-CourseId=""
+        data-notificationId="">
+
+        <div class="notification-item d-flex" style="padding:5px 10px;">
+            <div class="img d-flex align-items-center justify-content-center me-3"
+                 style="width:50px;height:50px; flex-shrink:0;">
+
+                <div class="notif-placeholder img-fluid rounded-circle bg-primary d-flex align-items-center justify-content-center"
+                     style="width: 50px; height: 50px; display: none; color: white; font-weight: normal; font-size: 20px;">
+                </div>
+                <img class="notif-image img-fluid rounded-circle"
+                     style=" object-fit:cover;" />
+
+
+            </div>
+            <div class="notification-content" style="white-space: wrap !important;">
+                <p class="notification-text notif-message" style="font-size: 13px;"></p>
+            </div>
+        </div>
+    </li>
+</ul>
+<script>
+
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+         const userId = document.getElementById("currentUserId")?.value;
+
+
+
+         
+      async function reloadBellNotifications(userId) {
+               
+               
+             const listContainer = document.getElementById("notificationList");
+             const templateLi = document.getElementById("notificationTemplate");
+           
+
+        try {
+
+            const response = await fetch(`/api/notification/Unreadnotiy/${userId}`);
+            if (!response.ok) throw new Error("Failed to load notifications");
+            const notifications = await response.json();
+
+              [...listContainer.querySelectorAll("li:not(#notificationTemplate)")].forEach(el => el.remove());
+
+               notifications.forEach(notif => {
+
+        const li = templateLi.cloneNode(true);
+
+        li.removeAttribute("id");
+        li.style.display = "";
+
+        li.setAttribute("data-description", notif.messageContent);
+        li.setAttribute("data-type", notif.type);
+        li.setAttribute("data-image", notif.imageUrl || "");
+        li.setAttribute("data-CourseId", notif.courseId || "");
+        li.setAttribute("data-notificationId", notif.notificationId);
+        li.setAttribute("data-JRID", notif.jrid || "");
+        li.setAttribute("data-StudentID", notif.senderId || "");
+        li.setAttribute("data-icon", notif.iconCode);
+        li.setAttribute("data-title", notif.title);
+
+        // li.setAttribute("data-title", notif.courseTitle || "");
+                        li.setAttribute("data-senderName",notif.senderName);
+
+        const img = li.querySelector(".notif-image");
+        const placeholder = li.querySelector(".notif-placeholder");
+      //   const modalEl = document.getElementById('notificationModal1');
+
+        //      modalEl.addEventListener('hidden.bs.modal', function () {
+        //     const backdrops = document.querySelectorAll('.modal-backdrop');
+        //     backdrops.forEach(backdrop => backdrop.remove());
+
+        //     document.body.classList.remove('modal-open');
+        //     document.body.style.paddingRight = '';
+        // });
+
+        if (notif.imageUrl) {
+            img.src = notif.imageUrl;
+            img.style.display = "block";
+            placeholder.style.display = "none";
+             placeholder.textContent ="";
+
+        } else {
+
+            img.style.display = "none";
+            placeholder.style.display = "flex";
+            placeholder.textContent = (notif.senderName || "").charAt(0).toUpperCase();
+        }
+
+        li.querySelector(".notif-message").textContent = notif.messageContent;
+
+        li.addEventListener('click', function (event) {
+            handleNotificationClick(event, event.currentTarget);
+        });
+
+        listContainer.appendChild(li);
+    });
+
+
+            calculateNumberNotification();
+
+                const mainPageNotificationList = document.getElementById("notificationItems");
+    if (mainPageNotificationList) {
+        if (typeof loadNotifications === 'function') {
+            loadNotifications(currentPage);
+        }
+     }
+        } catch (err) {
+            console.error("Error loading notifications:", err);
+        }
+               
+     }
+            
+      reloadBellNotifications(userId);
+
+
+           document.getElementById("markUnreadLink2").addEventListener("click", async (e) => {
+        e.preventDefault();
+        const modal = document.getElementById("notificationModal1");
+        //const notificationId = modal.getAttribute("data-notificationId");
+        const notificationId = document.getElementById("hiddenNotificationId").value;
+
+        debugger;
+        try {
+            const res = await fetch(`/api/notification/mark-unread/${notificationId}`, {
+                method: "POST"
+            });
+            if (res.ok) {
+                document.getElementById("modalCloseBtn2").click();
+                   
+                reloadBellNotifications(userId);
+
+
+            } else {
+                console.error("Failed to mark as unread");
+            }
+        } catch (err) {
+            console.error("Error:", err);
+        }
+    });
+
+
+   
+    });
+
+
+</script>
+
+<input type="hidden" id="currentUserId" value="@user1?.Id" />
+<input type="hidden" id="hiddenNotificationId" />
+<input type="hidden" id="hiddenJRID" />
+<input type="hidden" id="hiddenStudentID" />
+
+<input type="hidden" id="hiddenCourseId" />
